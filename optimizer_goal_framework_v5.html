@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>優化師年度目標庫｜實效媒體部</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=DM+Mono:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f4f1eb;
+    --surface: #ffffff;
+    --surface2: #edeae2;
+    --ink: #1c1a15;
+    --ink2: #5c5850;
+    --ink3: #9c9890;
+    --border: #dedad0;
+
+    --g1: #1a4d8a; --g1-bg: #e8f0fa; --g1-light: #c8daf5;
+    --g2: #6b3fa0; --g2-bg: #f2ecfc; --g2-light: #d8c8f5;
+    --g3: #2d6a4f; --g3-bg: #e5f3eb; --g3-light: #b8dfc8;
+    --g4: #8b4500; --g4-bg: #fdf0e4; --g4-light: #f5d5a8;
+    --g5: #7a3d00; --g5-bg: #fef6e8; --g5-light: #f8d8a0;
+    --g6: #8b1a4a; --g6-bg: #fde8f0; --g6-light: #f5b8d0;
+
+    --s1: #8b1a1a; --s1-bg: #fdf0f0; --s1-bd: #f5c5c5;
+    --s2: #c8430a; --s2-bg: #fef4ee; --s2-bd: #f5cdb0;
+    --s3: #7a6200; --s3-bg: #fdfbe8; --s3-bd: #e8d870;
+    --s4: #2d6a4f; --s4-bg: #eef8f2; --s4-bd: #a8d8bc;
+    --s5: #1a4d8a; --s5-bg: #eaf0fa; --s5-bd: #a8c0e8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: #f4f1eb;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '目標庫';
+    position: absolute;
+    right: -0.5rem;
+    top: -1.5rem;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 7rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .header-inner { max-width: 980px; margin: 0 auto; position: relative; }
+  .header-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6a6860;
+    margin-bottom: 0.7rem;
+  }
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+  .header-desc {
+    font-size: 0.74rem;
+    color: #7a7568;
+    max-width: 580px;
+    line-height: 1.8;
+    margin-bottom: 1.4rem;
+  }
+
+  /* ── GOAL INDEX ── */
+  .goal-index {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    max-width: 700px;
+  }
+  .gi-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .gi-item:hover { color: rgba(255,255,255,0.75); }
+  .gi-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── DIFFICULTY LEGEND ── */
+  .diff-bar {
+    background: rgba(255,255,255,0.04);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 0.75rem 2rem;
+  }
+  .diff-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .diff-legend-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4a4840;
+  }
+  .diff-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.62rem;
+    color: #7a7870;
+  }
+  .diff-circles { display: flex; gap: 3px; align-items: center; }
+  .dc {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.3);
+  }
+  .dc.filled { background: rgba(255,255,255,0.55); border-color: rgba(255,255,255,0.55); }
+
+  /* ── MAIN ── */
+  main { max-width: 980px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  /* ── GOAL CARD ── */
+  .goal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .goal-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .goal-card.open  { box-shadow: 0 6px 28px rgba(0,0,0,0.09); }
+
+  .goal-card-header {
+    display: grid;
+    grid-template-columns: 52px 1fr auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .goal-card-header:hover { background: #faf9f5; }
+
+  .goal-index-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .goal-title-block { flex: 1; }
+  .goal-category-tag {
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .goal-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .goal-subtitle {
+    font-size: 0.66rem;
+    color: var(--ink3);
+    margin-top: 0.2rem;
+    font-style: italic;
+  }
+
+  /* ── DIFFICULTY INDICATOR ── */
+  .diff-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    position: relative;
+  }
+  .diff-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+  }
+  .diff-dot-row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .diff-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    transition: all 0.2s;
+    cursor: default;
+    position: relative;
+  }
+  .diff-dot.filled {
+    background: var(--dot-color, #9c9890);
+    border-color: var(--dot-color, #9c9890);
+  }
+
+  /* Tooltip */
+  .diff-tooltip-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+  }
+  .diff-tooltip-wrap:hover .diff-tooltip { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .diff-tooltip {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--ink);
+    color: #f4f1eb;
+    font-size: 0.6rem;
+    line-height: 1.6;
+    padding: 0.5rem 0.75rem;
+    border-radius: 7px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: all 0.2s;
+    z-index: 20;
+    text-align: left;
+    min-width: 160px;
+  }
+  .diff-tooltip::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    right: 12px;
+    width: 10px; height: 10px;
+    background: var(--ink);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+  .diff-badge {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    white-space: nowrap;
+  }
+
+  .goal-toggle {
+    font-size: 0.75rem;
+    color: var(--ink3);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+    margin-left: 0.3rem;
+  }
+  .goal-card.open .goal-toggle { transform: rotate(180deg); }
+
+  /* ── CARD BODY ── */
+  .goal-card-body { display: none; border-top: 1px solid var(--border); }
+  .goal-card.open .goal-card-body { display: block; }
+  .body-inner { padding: 1.5rem; }
+
+  /* ── RATIONALE ── */
+  .rationale {
+    font-size: 0.73rem;
+    color: var(--ink2);
+    line-height: 1.85;
+    padding: 0.9rem 1.1rem;
+    border-radius: 8px;
+    border-left: 3px solid;
+    margin-bottom: 1.4rem;
+  }
+
+  /* ── SCOPE TAGS ── */
+  .scope-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+  }
+  .scope-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: var(--surface2);
+    color: var(--ink2);
+    border: 1px solid var(--border);
+  }
+  .scope-tag strong { color: var(--ink); }
+
+  
+
+  /* ── SCORE ROWS ── */
+  .score-section-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 0.8rem;
+  }
+  .score-rows { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.4rem; }
+  .score-row {
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    gap: 0.9rem;
+    align-items: start;
+  }
+  .score-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 5px 0;
+    border-radius: 7px;
+    border: 1px solid;
+    flex-shrink: 0;
+  }
+  .s1 { background: var(--s1-bg); color: var(--s1); border-color: var(--s1-bd); }
+  .s2 { background: var(--s2-bg); color: var(--s2); border-color: var(--s2-bd); }
+  .s3 { background: var(--s3-bg); color: var(--s3); border-color: var(--s3-bd); }
+  .s4 { background: var(--s4-bg); color: var(--s4); border-color: var(--s4-bd); }
+  .s5 { background: var(--s5-bg); color: var(--s5); border-color: var(--s5-bd); }
+
+  .score-text {
+    font-size: 0.73rem;
+    color: var(--ink2);
+    line-height: 1.75;
+    padding-top: 4px;
+  }
+  .score-text strong { color: var(--ink); font-weight: 500; }
+
+  
+
+  /* ── SMART ROW ── */
+  .smart-row {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    margin-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .smart-item {
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: var(--surface2);
+    color: var(--ink2);
+    border: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .smart-item span { font-weight: 500; color: var(--ink); }
+
+  /* ── GOAL COLORS ── */
+  .g1 .goal-index-num { color: var(--g1); }
+  .g1 .goal-category-tag { background: var(--g1-bg); color: var(--g1); border-color: var(--g1-light); }
+  .g1 .rationale { background: var(--g1-bg); border-color: var(--g1-light); }
+  .g1 { --dot-color: var(--g1); }
+
+  .g2 .goal-index-num { color: var(--g2); }
+  .g2 .goal-category-tag { background: var(--g2-bg); color: var(--g2); border-color: var(--g2-light); }
+  .g2 .rationale { background: var(--g2-bg); border-color: var(--g2-light); }
+  .g2 { --dot-color: var(--g2); }
+
+  .g3 .goal-index-num { color: var(--g3); }
+  .g3 .goal-category-tag { background: var(--g3-bg); color: var(--g3); border-color: var(--g3-light); }
+  .g3 .rationale { background: var(--g3-bg); border-color: var(--g3-light); }
+  .g3 { --dot-color: var(--g3); }
+
+  .g4 .goal-index-num { color: var(--g4); }
+  .g4 .goal-category-tag { background: var(--g4-bg); color: var(--g4); border-color: var(--g4-light); }
+  .g4 .rationale { background: var(--g4-bg); border-color: var(--g4-light); }
+  .g4 { --dot-color: var(--g4); }
+
+  .g5 .goal-index-num { color: var(--g5); }
+  .g5 .goal-category-tag { background: var(--g5-bg); color: var(--g5); border-color: var(--g5-light); }
+  .g5 .rationale { background: var(--g5-bg); border-color: var(--g5-light); }
+  .g5 { --dot-color: var(--g5); }
+
+  .g6 .goal-index-num { color: var(--g6); }
+  .g6 .goal-category-tag { background: var(--g6-bg); color: var(--g6); border-color: var(--g6-light); }
+  .g6 .rationale { background: var(--g6-bg); border-color: var(--g6-light); }
+  .g6 { --dot-color: var(--g6); }
+
+  /* ── SUMMARY ── */
+  .summary-section {
+    background: var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 2.5rem;
+  }
+  .summary-hd {
+    padding: 1.2rem 1.6rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .summary-hd h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f4f1eb;
+  }
+  .summary-hd p { font-size: 0.62rem; color: #5a5850; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .summary-item {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-right: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.15s;
+  }
+  .summary-item:hover { background: rgba(255,255,255,0.02); }
+  .summary-item:nth-child(even) { border-right: none; }
+  .summary-item:nth-last-child(-n+2) { border-bottom: none; }
+
+  .si-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-bottom: 0.3rem;
+  }
+  .si-title { font-size: 0.78rem; color: #c8c4b8; font-weight: 500; margin-bottom: 0.25rem; }
+  .si-sub   { font-size: 0.65rem; color: #5a5850; line-height: 1.65; margin-bottom: 0.5rem; }
+  .si-dots  { display: flex; gap: 5px; align-items: center; }
+  .si-dot   { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.15); }
+  .si-dot.on { background: rgba(255,255,255,0.35); border-color: rgba(255,255,255,0.35); }
+  .si-dot-label { font-size: 0.56rem; color: #4a4840; margin-left: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #3a3830;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    padding: 1.2rem 2rem;
+    line-height: 1.9;
+    text-align: center;
+    margin-top: 1px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .goal-index { grid-template-columns: repeat(2, 1fr); }
+    .goal-card-header { grid-template-columns: 40px 1fr auto; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .summary-item { border-right: none; }
+    .summary-item:nth-last-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .summary-item:last-child { border-bottom: none; }
+    .score-row { grid-template-columns: 50px 1fr; }
+    .diff-tooltip { right: auto; left: 0; }
+    .diff-tooltip::before { right: auto; left: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-eyebrow">實效媒體部 · 優化師職級通用 · 2025 / 2026 年度</div>
+    <h1>優化師年度目標庫</h1>
+    <p class="header-desc">
+      六個目標維度涵蓋操作品質、業務貢獻、數據能力、新工具應用、知識傳承、溝通影響力。
+      依個人現況挑選 3–4 個目標組合設定，評分細則可與主管討論後微調。
+    </p>
+    <div class="goal-index">
+      <div class="gi-item" onclick="jumpTo('g1')"><span class="gi-dot" style="background:#5888cc"></span>帳戶操作品質</div>
+      <div class="gi-item" onclick="jumpTo('g2')"><span class="gi-dot" style="background:#9870c8"></span>客戶成效與商業貢獻</div>
+      <div class="gi-item" onclick="jumpTo('g3')"><span class="gi-dot" style="background:#50a878"></span>數據能力</div>
+      <div class="gi-item" onclick="jumpTo('g4')"><span class="gi-dot" style="background:#c87030"></span>AI 與新工具應用</div>
+      <div class="gi-item" onclick="jumpTo('g5')"><span class="gi-dot" style="background:#c8a030"></span>知識傳承與分享</div>
+      <div class="gi-item" onclick="jumpTo('g6')"><span class="gi-dot" style="background:#c83870"></span>溝通與協作影響力</div>
+    </div>
+  </div>
+</header>
+
+<div class="diff-bar">
+  <div class="diff-inner">
+    <span class="diff-legend-label">難度說明</span>
+    <div class="diff-legend-item">
+      <div class="diff-circles">
+        <div class="dc filled"></div><div class="dc"></div><div class="dc"></div>
+      </div>
+      入門　適合剛接手的階段
+    </div>
+    <div class="diff-legend-item">
+      <div class="diff-circles">
+        <div class="dc filled"></div><div class="dc filled"></div><div class="dc"></div>
+      </div>
+      進階　需要一定操作經驗
+    </div>
+    <div class="diff-legend-item">
+      <div class="diff-circles">
+        <div class="dc filled"></div><div class="dc filled"></div><div class="dc filled"></div>
+      </div>
+      挑戰　適合資深同仁或有意突破者
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ══ GOAL 1 ══ -->
+  <div class="goal-card g1" id="g1">
+    <div class="goal-card-header" onclick="toggle('g1')">
+      <div class="goal-index-num">01</div>
+      <div class="goal-title-block">
+        <div class="goal-category-tag">帳戶操作品質</div>
+        <div class="goal-title">操作廣度與執行穩定性</div>
+        <div class="goal-subtitle">你能可靠地操作什麼、操作得多穩</div>
+      </div>
+      <div class="diff-tooltip-wrap">
+        <div class="diff-dot-row">
+          <div class="diff-dot filled" style="--dot-color:#1a4d8a"></div>
+          <div class="diff-dot filled" style="--dot-color:#1a4d8a"></div>
+          <div class="diff-dot"></div>
+        </div>
+        <div class="diff-badge">進階</div>
+        <div class="diff-tooltip">
+          1–2 分：入門，鞏固現有平台穩定性<br>
+          3–4 分：進階，獨立負責第二個平台客戶<br>
+          5 分：挑戰，帶動組內操作品質提升
+        </div>
+      </div>
+      <span class="goal-toggle">▼</span>
+    </div>
+    <div class="goal-card-body">
+      <div class="body-inner">
+        <div class="rationale">
+          出錯率在代理商環境裡不只是基本功的問題——一次設定失誤背後牽涉業務的信任與客戶預算。
+          多平台操作能力則決定了你能承接的客戶範疇：只熟悉單一平台的優化師，
+          在帳戶輪替或人力調度時容易成為瓶頸。這個目標把「穩定」和「廣度」綁在一起，因為兩者缺一都不完整。
+        </div>
+        <div class="scope-row">
+          <div class="scope-tag"><strong>涵蓋範疇</strong>　廣告設定出錯率 · 新平台接手 · 操作廣告目標種類</div>
+          <div class="scope-tag"><strong>出錯定義</strong>　須由主管介入或通知業務的設定錯誤事件</div>
+        </div>
+
+        <div class="score-section-label">評分標準 · 1–5 分</div>
+
+        
+        <div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s1">1 分</div>
+            <div class="score-text">啟動後六個月內出錯 <strong>3 次以內</strong>，熟悉現有主要操作平台的完整設定流程</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s2">2 分</div>
+            <div class="score-text">全年出錯 <strong>3 次以內</strong>，啟動後三個月內操作過至少 1 個新平台（執行 1 種廣告目標）</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s3">3 分</div>
+            <div class="score-text">全年出錯 <strong>2 次以內</strong>，啟動後三個月內獨立接手 1 個新平台，操作廣告目標達 2 種（如導流＋轉換）</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s4">4 分</div>
+            <div class="score-text">全年出錯 <strong>1 次以內</strong>，啟動後四個月內獨立負責第二個平台的客戶，且其中至少一個平台操作過轉換型廣告，並完成 1 份帳戶操作自查清單（Checklist）</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s5">5 分</div>
+            <div class="score-text">全年<strong>零出錯</strong>，獨立負責 3 個以上平台的客戶帳戶，自查清單在組內推廣使用並主動協助新進同仁降低出錯率</div>
+          </div>
+        </div>
+
+        <div class="smart-row">
+          <div class="smart-item"><span>S</span> 出錯次數 + 新平台數 + 廣告目標種類</div>
+          <div class="smart-item"><span>M</span> 錯誤事件紀錄 · 平台操作紀錄</div>
+          <div class="smart-item"><span>A</span> 循序漸進，依帳戶機會調整</div>
+          <div class="smart-item"><span>R</span> 直接影響客戶信任與部門接案彈性</div>
+          <div class="smart-item"><span>T</span> 啟動後三 / 四個月 / 全年度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ GOAL 2 ══ -->
+  <div class="goal-card g2" id="g2">
+    <div class="goal-card-header" onclick="toggle('g2')">
+      <div class="goal-index-num">02</div>
+      <div class="goal-title-block">
+        <div class="goal-category-tag">客戶成效與商業貢獻</div>
+        <div class="goal-title">成效維持與主動提案能力</div>
+        <div class="goal-subtitle">你有沒有在替客戶想下一步</div>
+      </div>
+      <div class="diff-tooltip-wrap">
+        <div class="diff-dot-row">
+          <div class="diff-dot filled" style="--dot-color:#6b3fa0"></div>
+          <div class="diff-dot filled" style="--dot-color:#6b3fa0"></div>
+          <div class="diff-dot filled" style="--dot-color:#6b3fa0"></div>
+        </div>
+        <div class="diff-badge">挑戰</div>
+        <div class="diff-tooltip">
+          1–2 分：成效維持與正式回顧<br>
+          3–4 分：主動提案並有量化成效<br>
+          5 分：Upsell 執行，產出可分享案例
+        </div>
+      </div>
+      <span class="goal-toggle">▼</span>
+    </div>
+    <div class="goal-card-body">
+      <div class="body-inner">
+        <div class="rationale">
+          客戶願意長期合作、甚至加碼，往往不是因為廣告跑得穩，而是因為對方感受到你在替他們想事情。
+          我們期待優化師不只是「執行者」，而是能主動觀察帳戶狀況、對業務提出有依據的建議——
+          這個能力的成熟，是讓客戶關係從「可替代的廠商」變成「信任夥伴」的關鍵。
+        </div>
+        <div class="scope-row">
+          <div class="scope-tag"><strong>涵蓋範疇</strong>　成效 YOY 維持 · 優化建議提案 · 預算 Upsell</div>
+          <div class="scope-tag"><strong>有效建議定義</strong>　業務採用，或客戶端有回應執行意願</div>
+        </div>
+
+        <div class="score-section-label">評分標準 · 1–5 分</div>
+
+        
+        <div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s1">1 分</div>
+            <div class="score-text">與主管討論後，針對<strong>重點客戶列出本年度在意的成效指標與目標值</strong>，並在接手後維持成效不明顯下滑</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s2">2 分</div>
+            <div class="score-text">成效持平，並完成 <strong>1 次正式成效回顧</strong>（書面或簡報形式，交予主管或業務）</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s3">3 分</div>
+            <div class="score-text">啟動後四個月內針對 <strong>1 個客戶</strong>提出有效優化建議（新功能、新格式、受眾調整），業務採用</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s4">4 分</div>
+            <div class="score-text">全年針對 <strong>2 個客戶</strong>提出有效建議，其中 1 個有可量化的成效提升（ROAS ↑ 或 CPA ↓）</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s5">5 分</div>
+            <div class="score-text">達到 4 分標準，且提出 <strong>Upsell 建議</strong>（預算加碼或新媒體導入）並成功執行，產出可供業務引用的成功案例</div>
+          </div>
+        </div>
+
+        <div class="smart-row">
+          <div class="smart-item"><span>S</span> 成效建議 + Upsell + 案例產出</div>
+          <div class="smart-item"><span>M</span> 客戶數 · 成效指標變化 · 採用次數</div>
+          <div class="smart-item"><span>A</span> 依手上帳戶數量調整目標客戶數</div>
+          <div class="smart-item"><span>R</span> 連結部門收益與客戶留存</div>
+          <div class="smart-item"><span>T</span> 啟動後四個月 / 全年度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ GOAL 3 ══ -->
+  <div class="goal-card g3" id="g3">
+    <div class="goal-card-header" onclick="toggle('g3')">
+      <div class="goal-index-num">03</div>
+      <div class="goal-title-block">
+        <div class="goal-category-tag">數據能力</div>
+        <div class="goal-title">訊號追蹤理解與數據洞察應用</div>
+        <div class="goal-subtitle">從數據進來到用數據說話的完整閉環</div>
+      </div>
+      <div class="diff-tooltip-wrap">
+        <div class="diff-dot-row">
+          <div class="diff-dot filled" style="--dot-color:#2d6a4f"></div>
+          <div class="diff-dot filled" style="--dot-color:#2d6a4f"></div>
+          <div class="diff-dot filled" style="--dot-color:#2d6a4f"></div>
+        </div>
+        <div class="diff-badge">挑戰</div>
+        <div class="diff-tooltip">
+          1–2 分：課程完成＋GA4 基本應用<br>
+          3–4 分：GTM 埋碼＋Looker Studio 產出<br>
+          5 分：整理為組內可複用模板
+        </div>
+      </div>
+      <span class="goal-toggle">▼</span>
+    </div>
+    <div class="goal-card-body">
+      <div class="body-inner">
+        <div class="rationale">
+          訊號追蹤是數據的來源品質，洞察是數據的應用品質——兩者是同一條數據鏈的上下游。
+          追蹤架構有問題，洞察就沒有可信基礎；看不懂追蹤邏輯，洞察就只能停留在表面數字。
+          當自動化出價讓「廣告跑起來」的門檻持續降低，「解釋為什麼這樣跑、下一步該怎麼做」
+          才是優化師最難被取代的核心價值。
+        </div>
+        <div class="scope-row">
+          <div class="scope-tag"><strong>涵蓋範疇</strong>　追蹤架構自主檢查 · GA4 應用 · GTM 埋碼與分享 · Looker Studio · 週報洞察品質</div>
+          <div class="scope-tag"><strong>洞察品質定義</strong>　含原因推測與下一步建議，而非只描述數字</div>
+        </div>
+
+        <div class="score-section-label">評分標準 · 1–5 分</div>
+
+        
+        <div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s1">1 分</div>
+            <div class="score-text">啟動後三個月內，自主檢查手上至少 <strong>1 個客戶的追蹤架構現況</strong>（如 Google Tag Assistant 或 Meta 事件管理工具），並整理成一份簡短的追蹤現況說明</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s2">2 分</div>
+            <div class="score-text">啟動後四個月內取得 <strong>1 個客戶 GA4 瀏覽權限</strong>，並在週報中至少 2 次引用 GA4 數據撰寫洞察說明（原因推測＋下一步建議）</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s3">3 分</div>
+            <div class="score-text">取得 GA4 權限，完成 <strong>1 次 GTM 埋碼</strong>，並提出至少 1 個客戶的訊號追蹤改善建議（如 CAPI 補強、GA4 事件補設）；或有 GTM 實操經驗的同仁在組內完成 1 次 GTM 設定流程分享</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s4">4 分</div>
+            <div class="score-text">達到 3 分標準，並用 <strong>Looker Studio 產出至少 1 個客戶的儀表板</strong>，實際應用於成效報告或與業務共享</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s5">5 分</div>
+            <div class="score-text">達到 4 分標準，將追蹤架構梳理或儀表板整理成<strong>組內可複用的文件或模板</strong>，並完成 1 次組內分享</div>
+          </div>
+        </div>
+
+        <div class="smart-row">
+          <div class="smart-item"><span>S</span> GA4 + GTM + Looker Studio + 追蹤架構</div>
+          <div class="smart-item"><span>M</span> 追蹤現況說明 · GA4 引用次數 · GTM 埋碼 / 分享次數 · 儀表板產出</div>
+          <div class="smart-item"><span>A</span> 需客戶開權限配合，視帳戶狀況調整</div>
+          <div class="smart-item"><span>R</span> 強化對客戶的數據洞察與顧問價值</div>
+          <div class="smart-item"><span>T</span> 啟動後三 / 四個月 / 全年度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ GOAL 4 ══ -->
+  <div class="goal-card g4" id="g4">
+    <div class="goal-card-header" onclick="toggle('g4')">
+      <div class="goal-index-num">04</div>
+      <div class="goal-title-block">
+        <div class="goal-category-tag">AI 與新工具應用</div>
+        <div class="goal-title">AI 工具場景化導入</div>
+        <div class="goal-subtitle">不是「有在用」，而是「用在對的地方並產出結果」</div>
+      </div>
+      <div class="diff-tooltip-wrap">
+        <div class="diff-dot-row">
+          <div class="diff-dot filled" style="--dot-color:#8b4500"></div>
+          <div class="diff-dot"></div>
+          <div class="diff-dot"></div>
+        </div>
+        <div class="diff-badge">入門</div>
+        <div class="diff-tooltip">
+          1–2 分：找到固定使用場景<br>
+          3–4 分：可量化效益＋組內分享<br>
+          5 分：探索平台原生 AI 並提出應用建議
+        </div>
+      </div>
+      <span class="goal-toggle">▼</span>
+    </div>
+    <div class="goal-card-body">
+      <div class="body-inner">
+        <div class="rationale">
+          AI 工具已不是「加分項目」，而是正在重新定義優化師的工作效率基線。
+          這個目標的重點不是「你用了什麼工具」，而是「你找到了幾個真正有效的應用場景」——
+          能說清楚「這個工具幫我省了多少時間」或「這個輸出被業務實際採用」，
+          才算是有效導入，而不只是跟著趨勢試用一遍。
+        </div>
+        <div class="scope-row">
+          <div class="scope-tag"><strong>涵蓋範疇</strong>　AI 輔助報表洞察 · 文案初稿生成 · 提案研究加速 · 工作流程優化</div>
+          <div class="scope-tag"><strong>有效應用定義</strong>　能說明具體場景且產出被使用，非僅測試性質</div>
+        </div>
+
+        <div class="score-section-label">評分標準 · 1–5 分</div>
+
+        
+        <div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s1">1 分</div>
+            <div class="score-text">啟動後三個月內找到 <strong>1 個固定使用 AI 的工作場景</strong>（如輔助整理週報洞察或起草建議書初稿）</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s2">2 分</div>
+            <div class="score-text">啟動後四個月內找到 <strong>2 個應用場景</strong>，並能說明 AI 輸出與最終使用版本的差異與調整邏輯</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s3">3 分</div>
+            <div class="score-text">找到 <strong>3 個應用場景</strong>，其中至少 1 個有可量化的效率提升（節省時間或業務採用率），整理成個人使用筆記</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s4">4 分</div>
+            <div class="score-text">達到 3 分標準，並將 <strong>1 個有效場景整理成組內可參考的使用說明</strong>，於組內分享或以文件留存</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s5">5 分</div>
+            <div class="score-text">達到 4 分標準，主動探索<strong>平台原生 AI 功能</strong>（如 Google AI Max、Meta Advantage+）並向業務或客戶提出應用建議，有執行紀錄</div>
+          </div>
+        </div>
+
+        <div class="smart-row">
+          <div class="smart-item"><span>S</span> 具體應用場景 + 可量化產出</div>
+          <div class="smart-item"><span>M</span> 場景數 · 效率量化 · 分享文件</div>
+          <div class="smart-item"><span>A</span> 工具取得門檻低，重點在場景挖掘</div>
+          <div class="smart-item"><span>R</span> 提升個人效率，推動部門工作流現代化</div>
+          <div class="smart-item"><span>T</span> 啟動後三 / 四個月 / 全年度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ GOAL 5 ══ -->
+  <div class="goal-card g5" id="g5">
+    <div class="goal-card-header" onclick="toggle('g5')">
+      <div class="goal-index-num">05</div>
+      <div class="goal-title-block">
+        <div class="goal-category-tag">知識傳承與分享</div>
+        <div class="goal-title">學習產出與組織知識累積</div>
+        <div class="goal-subtitle">你離開後，這件事還在嗎</div>
+      </div>
+      <div class="diff-tooltip-wrap">
+        <div class="diff-dot-row">
+          <div class="diff-dot filled" style="--dot-color:#7a3d00"></div>
+          <div class="diff-dot filled" style="--dot-color:#7a3d00"></div>
+          <div class="diff-dot"></div>
+        </div>
+        <div class="diff-badge">進階</div>
+        <div class="diff-tooltip">
+          1–2 分：課程＋認證＋基本分享<br>
+          3–4 分：雙向分享＋案例完整建檔<br>
+          5 分：進階認證＋案例被業務引用
+        </div>
+      </div>
+      <span class="goal-toggle">▼</span>
+    </div>
+    <div class="goal-card-body">
+      <div class="body-inner">
+        <div class="rationale">
+          進修和考照是個人成長，但我們更在乎的是你在學完後能不能整理出對同事有用的東西。
+          在成員會輪替、客戶會交接的代理商環境裡，個人的經驗如果沒有文件化，換人就會歸零。
+          「完整版簡報」的定義是含背景說明、操作流程、成效數據、可套用結論——
+          而不只是截圖堆疊或流水帳式的操作紀錄。
+        </div>
+        <div class="scope-row">
+          <div class="scope-tag"><strong>涵蓋範疇</strong>　平台官方認證（Google Skillshop · Meta Blueprint · LINE · TTD） · 組內分享 · 成功案例文件留存</div>
+          <div class="scope-tag"><strong>完整版簡報</strong>　背景 · 操作流程 · 數據 · 可套用結論，四者具備</div>
+        </div>
+
+        <div class="score-section-label">評分標準 · 1–5 分</div>
+
+        
+        <div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s1">1 分</div>
+            <div class="score-text">啟動後四個月內取得 <strong>1 張 Google Skillshop 認證</strong>（如 Google Ads Search、Display、Video 任一）</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s2">2 分</div>
+            <div class="score-text">取得 <strong>2 張 Google Skillshop 認證</strong>，啟動後五個月內完成 1 次組內分享</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s3">3 分</div>
+            <div class="score-text">取得 Google Skillshop 認證至少 <strong>2 張</strong>，加考 <strong>Meta Blueprint 認證 1 張</strong>，啟動後五個月與年底前各完成 1 次組內分享，至少 1 份簡報建檔至公槽</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s4">4 分</div>
+            <div class="score-text">達到 3 分標準，並產出 <strong>1 份完整版成功操作案例文件</strong>（含背景、操作流程、成效數據、可套用結論）</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s5">5 分</div>
+            <div class="score-text">達到 4 分標準，取得 <strong>1 張進階認證</strong>（Meta Blueprint 進階模組 / TTD Data-Driven Planning / LINE 大師級，三選一），成功案例被業務主動引用於提案</div>
+          </div>
+        </div>
+
+        <div class="smart-row">
+          <div class="smart-item"><span>S</span> 課程 + 認證 + 分享 + 案例文件</div>
+          <div class="smart-item"><span>M</span> 課程項數 · 認證張數 · 分享次數 · 建檔份數</div>
+          <div class="smart-item"><span>A</span> 平台官方認證皆免費，難度由低到高可自行選擇</div>
+          <div class="smart-item"><span>R</span> 強化個人履歷與組織知識資產</div>
+          <div class="smart-item"><span>T</span> 啟動後四 / 五個月 / 年底前</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ GOAL 6 ══ -->
+  <div class="goal-card g6" id="g6">
+    <div class="goal-card-header" onclick="toggle('g6')">
+      <div class="goal-index-num">06</div>
+      <div class="goal-title-block">
+        <div class="goal-category-tag">溝通與協作影響力</div>
+        <div class="goal-title">跨部門協作與提案表達能力</div>
+        <div class="goal-subtitle">你能不能有效影響你周圍的人</div>
+      </div>
+      <div class="diff-tooltip-wrap">
+        <div class="diff-dot-row">
+          <div class="diff-dot filled" style="--dot-color:#8b1a4a"></div>
+          <div class="diff-dot filled" style="--dot-color:#8b1a4a"></div>
+          <div class="diff-dot filled" style="--dot-color:#8b1a4a"></div>
+        </div>
+        <div class="diff-badge">挑戰</div>
+        <div class="diff-tooltip">
+          1–2 分：口頭說明＋基本跨部門協作<br>
+          3–4 分：有結果的協作＋客戶場合開口<br>
+          5 分：推動跨部門流程改善
+        </div>
+      </div>
+      <span class="goal-toggle">▼</span>
+    </div>
+    <div class="goal-card-body">
+      <div class="body-inner">
+        <div class="rationale">
+          優化師愈來愈需要在客戶會議、比稿現場直接開口，而不是躲在業務後面。
+          跨部門協作同樣如此——與迪維、業務、創意之間的溝通，往往不是不會做事，
+          而是不知道怎麼讓對方理解你的需求與判斷。
+          這個目標衡量的是「你影響到誰、影響了什麼結果」，而不只是「你有沒有開口說話」。
+        </div>
+        <div class="scope-row">
+          <div class="scope-tag"><strong>涵蓋範疇</strong>　跨部門合作推進 · 口頭提案與說明 · 溝通紀錄留存</div>
+          <div class="scope-tag"><strong>有效協作定義</strong>　對方採取行動，或合作案有具體推進紀錄</div>
+        </div>
+
+        <div class="score-section-label">評分標準 · 1–5 分</div>
+
+        
+        <div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s1">1 分</div>
+            <div class="score-text">啟動後三個月內主動向業務或主管<strong>口頭說明</strong>至少 1 次帳戶成效分析或優化建議（非純書面）</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s2">2 分</div>
+            <div class="score-text">啟動後五個月內推進至少 <strong>1 個跨部門合作需求</strong>（如與迪維討論 ADH 應用、與創意討論素材方向），並有書面 recap</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s3">3 分</div>
+            <div class="score-text">全年完成 <strong>2 次跨部門協作</strong>，其中 1 次有可追蹤的執行結果，並在組內分享 1 次協作經驗或流程說明</div>
+          </div>
+          <div class="score-row">
+            <div class="score-badge s4">4 分</div>
+            <div class="score-text">達到 3 分標準，並在<strong>客戶會議或比稿場合</strong>獨立口頭說明媒體操作邏輯或成效，獲業務正面回饋</div>
+          </div>
+        </div>
+<div class="score-rows">
+          <div class="score-row">
+            <div class="score-badge s5">5 分</div>
+            <div class="score-text">達到 4 分標準，主動推動一個<strong>跨部門流程改善</strong>（如建立報價溝通 SOP、簡化需求確認流程），留有可複用的文件或範本</div>
+          </div>
+        </div>
+
+        <div class="smart-row">
+          <div class="smart-item"><span>S</span> 口頭說明 + 跨部門協作 + 流程改善</div>
+          <div class="smart-item"><span>M</span> 協作次數 · 採用結果 · 文件產出</div>
+          <div class="smart-item"><span>A</span> 從口頭說明開始，循序推進難度</div>
+          <div class="smart-item"><span>R</span> 提升個人在組織內的影響力與能見度</div>
+          <div class="smart-item"><span>T</span> 啟動後三 / 五個月 / 全年度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SUMMARY ══ -->
+  <div class="summary-section">
+    <div class="summary-hd">
+      <h2>六個目標總覽</h2>
+      <p>建議依個人現況挑選 3–4 個組合設定</p>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="si-num" style="color:#5888cc">01</div>
+        <div class="si-title">帳戶操作品質</div>
+        <div class="si-sub">操作廣度 × 執行穩定性。出錯次數＋新平台數雙軸衡量。</div>
+        <div class="si-dots">
+          <div class="si-dot on"></div><div class="si-dot on"></div><div class="si-dot"></div>
+          <span class="si-dot-label">進階</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="si-num" style="color:#9870c8">02</div>
+        <div class="si-title">客戶成效與商業貢獻</div>
+        <div class="si-sub">成效維持為基礎，主動提案與 Upsell 為進階目標。</div>
+        <div class="si-dots">
+          <div class="si-dot on"></div><div class="si-dot on"></div><div class="si-dot on"></div>
+          <span class="si-dot-label">挑戰</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="si-num" style="color:#50a878">03</div>
+        <div class="si-title">數據能力</div>
+        <div class="si-sub">追蹤架構 → GA4/GTM → Looker Studio，難度自然遞增。</div>
+        <div class="si-dots">
+          <div class="si-dot on"></div><div class="si-dot on"></div><div class="si-dot on"></div>
+          <span class="si-dot-label">挑戰</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="si-num" style="color:#c87030">04</div>
+        <div class="si-title">AI 與新工具應用</div>
+        <div class="si-sub">強調場景化應用與可量化產出，而非「有在用」。</div>
+        <div class="si-dots">
+          <div class="si-dot on"></div><div class="si-dot"></div><div class="si-dot"></div>
+          <span class="si-dot-label">入門</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="si-num" style="color:#c8a030">05</div>
+        <div class="si-title">知識傳承與分享</div>
+        <div class="si-sub">進修認證＋組內分享＋案例建檔，學習要有回饋給團隊。</div>
+        <div class="si-dots">
+          <div class="si-dot on"></div><div class="si-dot on"></div><div class="si-dot"></div>
+          <span class="si-dot-label">進階</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="si-num" style="color:#c83870">06</div>
+        <div class="si-title">溝通與協作影響力</div>
+        <div class="si-sub">從口頭說明到跨部門流程改善，衡量「影響了什麼結果」。</div>
+        <div class="si-dots">
+          <div class="si-dot on"></div><div class="si-dot on"></div><div class="si-dot on"></div>
+          <span class="si-dot-label">挑戰</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  實效媒體部 優化師年度目標庫 · 2025 / 2026 年度版<br>
+  依 2022–2025 年歷年評核資料統整，並結合廣告產業近年趨勢設計 · 目標評分細則可依個人現況與主管討論後調整
+</footer>
+
+<script>
+function toggle(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+function jumpTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => { if (!el.classList.contains('open')) el.classList.add('open'); }, 350);
+}
+</script>
+</body>
+</html>
